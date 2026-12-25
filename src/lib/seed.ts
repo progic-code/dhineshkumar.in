@@ -6,7 +6,15 @@ import type {
   SiteProfile,
 } from "./types";
 
-export const SEED_VERSION = "2.1-floating-portrait";
+export const SEED_VERSION = "2.2-gh-pages-base";
+
+const BASE = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+function assetUrl(rel: string) {
+  return `${BASE}${rel.replace(/^\/+/, "")}`;
+}
 
 export const DEFAULT_PROFILE: SiteProfile = {
   name: "C. Dhinesh Kumar",
@@ -34,8 +42,8 @@ export const DEFAULT_PROFILE: SiteProfile = {
     "True grassroots leadership means standing with citizens — from a petition at the Collector's office to justice in the High Court.",
   quoteTa:
     "ஆட்சியர் அலுவலகத்தில் மனு அளிப்பதில் தொடங்கி உயர் நீதிமன்றத்தில் நீதி பெறுவது வரை, ஒவ்வொரு கட்டத்திலும் மக்களுடன் நிற்பதே உண்மையான மக்கள் தலைமை.",
-  heroImageUrl: "/images/profile/portrait-hero.jpg",
-  avatarImageUrl: "/images/profile/portrait-avatar.jpg",
+  heroImageUrl: assetUrl("images/profile/portrait-hero.jpg"),
+  avatarImageUrl: assetUrl("images/profile/portrait-avatar.jpg"),
   email: "shridhineshkumar@gmail.com",
   phone: "+91 98846 37555",
   whatsapp: "+91 98846 37555",
@@ -200,7 +208,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Organizational review and coordination meeting at the party office alongside senior state and district colleagues.",
     descriptionTa:
       "கட்சிக் கட்டமைப்பு மற்றும் களப் பணிகள் குறித்து மாநிலத் தலைவருடன் நடைபெற்ற ஆலோசனைச் சந்திப்பு.",
-    imageUrl: "/images/profile/leader-annamalai.jpg",
+    imageUrl: assetUrl("images/profile/leader-annamalai.jpg"),
     category: "Senior Leaders",
     kind: "both",
     date: "",
@@ -217,7 +225,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Warm interaction with senior BJP leader Dr. Tamilisai Soundararajan discussing public outreach and regional development.",
     descriptionTa:
       "மூத்த பாஜக தலைவர் டாக்டர் தமிழிசை சௌந்தரராஜன் அவர்களுடன் மரியாதை நிமித்தமான சந்திப்பு.",
-    imageUrl: "/images/profile/leader-tamilisai.jpg",
+    imageUrl: assetUrl("images/profile/leader-tamilisai.jpg"),
     category: "Senior Leaders",
     kind: "both",
     date: "",
@@ -234,7 +242,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Joined BJYM National President Tejasvi Surya during election campaign outreach in Tamil Nadu.",
     descriptionTa:
       "தமிழகத் தேர்தல் பிரச்சாரத்தின்போது பாஜக இளைஞர் அணி தேசியத் தலைவர் தேஜஸ்வி சூர்யா அவர்களுடன் பங்கேற்பு.",
-    imageUrl: "/images/profile/leader-tejasvi-surya.jpg",
+    imageUrl: assetUrl("images/profile/leader-tejasvi-surya.jpg"),
     category: "Senior Leaders",
     kind: "both",
     date: "",
@@ -251,7 +259,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Group meeting of Tindivanam and Villupuram youth wing office-bearers with State leadership.",
     descriptionTa:
       "திண்டிவனம் மற்றும் விழுப்புரம் நிர்வாகிகளுடன் மாநிலத் தலைமையின் ஆலோசனைச் சந்திப்பு.",
-    imageUrl: "/images/profile/leader-annamalai-team.jpg",
+    imageUrl: assetUrl("images/profile/leader-annamalai-team.jpg"),
     category: "Senior Leaders",
     kind: "gallery",
     date: "",
@@ -268,7 +276,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Presenting a floral bouquet and briefing senior party leadership on local organizational progress.",
     descriptionTa:
       "உள்ளூர் கட்சிப் பணிகள் குறித்து மூத்த தலைவரிடம் விளக்கமளித்து வாழ்த்துப் பெற்ற தருணம்.",
-    imageUrl: "/images/profile/leader-senior-greeting.jpg",
+    imageUrl: assetUrl("images/profile/leader-senior-greeting.jpg"),
     category: "Senior Leaders",
     kind: "gallery",
     date: "",
@@ -285,7 +293,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Closed-door discussion with senior state leaders on upcoming campaign strategy and booth readiness.",
     descriptionTa:
       "பிரச்சாரத் திட்டங்கள் மற்றும் பூத் வலுப்படுத்தல் குறித்து மூத்த தலைவர்களுடன் நடைபெற்ற ஆலோசனை.",
-    imageUrl: "/images/profile/leader-senior-meet.jpg",
+    imageUrl: assetUrl("images/profile/leader-senior-meet.jpg"),
     category: "Senior Leaders",
     kind: "gallery",
     date: "",
@@ -304,7 +312,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Official High Court order dated 29.05.2024 directing the Tindivanam Municipal Commissioner to consider the petitioner's representation on the underground drainage project and pass orders within four weeks.",
     descriptionTa:
       "திண்டிவனம் பாதாள சாக்கடைத் திட்டப் பொதுநல வழக்கில் மனுதாரரின் கோரிக்கையைப் பரிசீலித்து 4 வாரங்களில் உத்தரவு பிறப்பிக்க நகராட்சி ஆணையருக்கு 29.05.2024 அன்று சென்னை உயர் நீதிமன்றம் உத்தரவிட்ட நகல்.",
-    imageUrl: "/images/profile/legal-hc-order.jpg",
+    imageUrl: assetUrl("images/profile/legal-hc-order.jpg"),
     category: "Community Work",
     kind: "both",
     date: "2024-05-29",
@@ -321,7 +329,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Submitted formal representation to the Tindivanam Sub-Collector seeking urgent completion of underground drainage works to prevent recurring accidents and disruption.",
     descriptionTa:
       "திண்டிவனம் நகரில் பாதாள சாக்கடைப் பணிகளை விரைவாக முடிக்கக் கோரி சார் ஆட்சியரிடம் மனு அளித்த நிகழ்வு.",
-    imageUrl: "/images/profile/civic-subcollector-petition.jpg",
+    imageUrl: assetUrl("images/profile/civic-subcollector-petition.jpg"),
     category: "Community Work",
     kind: "gallery",
     date: "",
@@ -338,7 +346,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Petitioned the Villupuram District Collector to cancel stalled contracts and expedite proper road restoration across Tindivanam.",
     descriptionTa:
       "திண்டிவனம் நகரில் சாலைகளைப் புதுப்பித்து பாதுகாப்பான போக்குவரத்தை உறுதி செய்ய விழுப்புரம் மாவட்ட ஆட்சியரிடம் மனு அளித்தது.",
-    imageUrl: "/images/profile/civic-collector-roads.jpg",
+    imageUrl: assetUrl("images/profile/civic-collector-roads.jpg"),
     category: "Community Work",
     kind: "gallery",
     date: "",
@@ -355,7 +363,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Following sustained petitions (dating back to July 2021) and public pressure, the Tamil Nadu Government issued a G.O. approving a new bus stand for Tindivanam.",
     descriptionTa:
       "தொடர் மனுக்கள் மற்றும் கட்சியின் போராட்டங்களைத் தொடர்ந்து திண்டிவனத்தில் புதிய பேருந்து நிலையம் அமைக்க அரசாணை வெளியானது.",
-    imageUrl: "/images/profile/civic-bus-stand-go.jpg",
+    imageUrl: assetUrl("images/profile/civic-bus-stand-go.jpg"),
     category: "Community Work",
     kind: "highlight",
     date: "",
@@ -372,7 +380,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Organized an eye donation pledge event where 73 citizens committed to donate their eyes as part of PM Narendra Modi's 73rd birthday Seva initiatives.",
     descriptionTa:
       "பாரதப் பிரதமர் நரேந்திர மோடி அவர்களின் 73வது பிறந்தநாளை முன்னிட்டு 73 நபர்கள் கண்தானம் அளிக்கும் சேவை நிகழ்ச்சி நடைபெற்றது.",
-    imageUrl: "/images/profile/service-eye-donation.jpg",
+    imageUrl: assetUrl("images/profile/service-eye-donation.jpg"),
     category: "Community Work",
     kind: "both",
     date: "2023-09-15",
@@ -389,7 +397,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Youth Wing blood donation camp organized on Municipal Office Road, Tindivanam, with active participation from local volunteers and medical staff.",
     descriptionTa:
       "திண்டிவனம் நகராட்சி அலுவலகச் சாலையில் இளைஞர் அணி சார்பில் நடைபெற்ற இரத்ததான முகாம்.",
-    imageUrl: "/images/profile/service-blood-camp.jpg",
+    imageUrl: assetUrl("images/profile/service-blood-camp.jpg"),
     category: "Community Work",
     kind: "both",
     date: "2022-09-17",
@@ -406,7 +414,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Group photograph of party workers and volunteers who coordinated donor registration and hospital support.",
     descriptionTa:
       "இரத்ததான முகாமை ஒருங்கிணைத்த கட்சி நிர்வாகிகள் மற்றும் தன்னார்வலர்களின் குழுப் புகைப்படம்.",
-    imageUrl: "/images/profile/service-blood-team.jpg",
+    imageUrl: assetUrl("images/profile/service-blood-team.jpg"),
     category: "Community Work",
     kind: "gallery",
     date: "2022-09-17",
@@ -423,7 +431,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Celebrating Tamil harvest festival Pongal with local residents and traditional bullock cart procession.",
     descriptionTa:
       "உள்ளூர் மக்களுடன் பாரம்பரிய மாட்டுவண்டியில் கரும்புடன் கொண்டாடப்பட்ட பொங்கல் விழா.",
-    imageUrl: "/images/profile/service-pongal-cart.jpg",
+    imageUrl: assetUrl("images/profile/service-pongal-cart.jpg"),
     category: "Community Work",
     kind: "gallery",
     date: "",
@@ -440,7 +448,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Traditional Pongal pot cooking ceremony alongside community members and party workers.",
     descriptionTa:
       "கட்சி நிர்வாகிகள் மற்றும் பொதுமக்களுடன் பாரம்பரிய முறைப்படி பொங்கல் வைத்துக் கொண்டாடிய நிகழ்வு.",
-    imageUrl: "/images/profile/service-pongal-pot.jpg",
+    imageUrl: assetUrl("images/profile/service-pongal-pot.jpg"),
     category: "Community Work",
     kind: "gallery",
     date: "",
@@ -459,7 +467,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Opposed flyover renovation carried out without public safety barriers or precautions, leading to work being halted until safety measures were addressed.",
     descriptionTa:
       "பாதுகாப்பு ஏற்பாடின்றி நடைபெற்ற மேம்பாலச் சீரமைப்புப் பணிக்கு எதிர்ப்புத் தெரிவித்ததால் பணி நிறுத்தப்பட்டது (ஜூலை 2023).",
-    imageUrl: "/images/profile/civic-flyover-argument.jpg",
+    imageUrl: assetUrl("images/profile/civic-flyover-argument.jpg"),
     category: "Protests",
     kind: "both",
     date: "2023-07-11",
@@ -476,7 +484,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Condemnation protest demanding accountability and compensation for the family of Siruvalai Vishnupathi following an electrocution tragedy — culminating in a ₹5 lakh High Court-ordered payout.",
     descriptionTa:
       "சிறுவாலை விஷ்ணுபதி குடும்பத்திற்கு நீதி மற்றும் ரூ.5 லட்சம் இழப்பீடு கோரி நடைபெற்ற ஆர்ப்பாட்டம்.",
-    imageUrl: "/images/profile/protest-justice-banner.jpg",
+    imageUrl: assetUrl("images/profile/protest-justice-banner.jpg"),
     category: "Protests",
     kind: "both",
     date: "",
@@ -493,7 +501,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Joined party workers demanding justice in the sanitation worker death case and accountability from local civic authorities.",
     descriptionTa:
       "துப்புரவுப் பணியாளர் மரணத்திற்கு நீதி கேட்டு நகராட்சி அலுவலகம் முன்பு நடைபெற்ற கண்டன ஆர்ப்பாட்டம்.",
-    imageUrl: "/images/profile/protest-municipal-office.jpg",
+    imageUrl: assetUrl("images/profile/protest-municipal-office.jpg"),
     category: "Protests",
     kind: "gallery",
     date: "",
@@ -510,7 +518,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Led Yuva Morcha cadres raising civic and public welfare demands with a broad coalition of volunteers.",
     descriptionTa:
       "மக்கள் பிரச்சனைகளை வலியுறுத்தி இளைஞர் அணி சார்பில் நடைபெற்ற கவன ஈர்ப்பு ஆர்ப்பாட்டம்.",
-    imageUrl: "/images/profile/protest-yuva-morcha.jpg",
+    imageUrl: assetUrl("images/profile/protest-yuva-morcha.jpg"),
     category: "Protests",
     kind: "gallery",
     date: "",
@@ -527,7 +535,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Peaceful demonstration with party flags and cadres advocating for local civic improvements and accountability.",
     descriptionTa:
       "கட்சிக் கொடிகளுடன் தொண்டர்கள் பங்கேற்ற அமைதியான கண்டன ஆர்ப்பாட்டம்.",
-    imageUrl: "/images/profile/protest-police-dharna.jpg",
+    imageUrl: assetUrl("images/profile/protest-police-dharna.jpg"),
     category: "Protests",
     kind: "gallery",
     date: "",
@@ -544,7 +552,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Speaking at an open-air demonstration highlighting price rise concerns, local infrastructure gaps, and citizen rights.",
     descriptionTa:
       "விலைவாசி உயர்வு மற்றும் உள்ளூர் மக்கள் பிரச்சனைகள் குறித்து ஆர்ப்பாட்டத்தில் உரையாற்றிய நிகழ்வு.",
-    imageUrl: "/images/profile/protest-stage-address.jpg",
+    imageUrl: assetUrl("images/profile/protest-stage-address.jpg"),
     category: "Protests",
     kind: "gallery",
     date: "",
@@ -563,7 +571,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Standing alongside senior BJP leaders on stage at a massive public campaign meeting.",
     descriptionTa:
       "மாபெரும் பிரச்சாரப் பொதுக் கூட்ட மேடையில் மூத்த தலைவர்களுடன் மக்களுக்கு வணக்கம் தெரிவித்த நிகழ்வு.",
-    imageUrl: "/images/profile/rally-stage-leaders.jpg",
+    imageUrl: assetUrl("images/profile/rally-stage-leaders.jpg"),
     category: "Rallies",
     kind: "both",
     date: "",
@@ -580,7 +588,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Explaining Central Government welfare schemes such as Mudra Loans and Housing for All directly to residents in Vandi Medu, Tindivanam.",
     descriptionTa:
       "திண்டிவனம் வண்டிமேடு பகுதியில் முத்ரா கடன், வீடு கட்டும் திட்டம் போன்ற மத்திய அரசின் திட்டங்களை விளக்கும் தெருமுனைப் பிரச்சாரம்.",
-    imageUrl: "/images/profile/campaign-street-corner.jpg",
+    imageUrl: assetUrl("images/profile/campaign-street-corner.jpg"),
     category: "Campaigns",
     kind: "both",
     date: "",
@@ -597,7 +605,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Connecting directly with families and senior citizens across Tindivanam wards during election outreach.",
     descriptionTa:
       "திண்டிவனம் வார்டுகளில் வீடு வீடாகச் சென்று மக்களிடம் நலன் விசாரித்து வாக்கு சேகரித்த நிகழ்வு.",
-    imageUrl: "/images/profile/campaign-door-to-door.jpg",
+    imageUrl: assetUrl("images/profile/campaign-door-to-door.jpg"),
     category: "Campaigns",
     kind: "gallery",
     date: "2022-02-16",
@@ -614,7 +622,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Joint evening canvassing drive with women's wing volunteers distributing Central scheme awareness pamphlets.",
     descriptionTa:
       "மகளிரணி நிர்வாகிகளுடன் இணைந்து மத்திய அரசுத் திட்டத் துண்டுப் பிரசுரங்களை வழங்கி மேற்கொண்ட மாலைப் பிரச்சாரம்.",
-    imageUrl: "/images/profile/campaign-women-wing.jpg",
+    imageUrl: assetUrl("images/profile/campaign-women-wing.jpg"),
     category: "Campaigns",
     kind: "gallery",
     date: "",
@@ -631,7 +639,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "High-energy evening street rally mobilizing local residents and youth volunteers.",
     descriptionTa:
       "இளைஞர்கள் மற்றும் பொதுமக்கள் திரளாகப் பங்கேற்ற இரவு நேரத் தேர்தல் பிரச்சாரப் பேரணி.",
-    imageUrl: "/images/profile/campaign-night-rally.jpg",
+    imageUrl: assetUrl("images/profile/campaign-night-rally.jpg"),
     category: "Rallies",
     kind: "gallery",
     date: "",
@@ -648,7 +656,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Walking through residential lanes with local coordinators during intensive constituency outreach.",
     descriptionTa:
       "கட்சி நிர்வாகிகளுடன் குடியிருப்புப் பகுதிகளில் மேற்கொண்ட நேரடிக் களப் பயணம்.",
-    imageUrl: "/images/profile/campaign-ward-walk.jpg",
+    imageUrl: assetUrl("images/profile/campaign-ward-walk.jpg"),
     category: "Campaigns",
     kind: "gallery",
     date: "",
@@ -665,7 +673,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Reviewing booth-level outreach plans with local volunteers at the campaign office.",
     descriptionTa:
       "தேர்தல் அலுவலகத்தில் பூத் நிலைப் பொறுப்பாளர்களுடன் நடைபெற்ற களப் பணி ஆலோசனைக் கூட்டம்.",
-    imageUrl: "/images/profile/campaign-office-meet.jpg",
+    imageUrl: assetUrl("images/profile/campaign-office-meet.jpg"),
     category: "Events",
     kind: "gallery",
     date: "",
@@ -682,7 +690,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Coordinated ward outreach featuring volunteers carrying flags and citizen awareness materials.",
     descriptionTa:
       "பல்வேறு பிரிவுத் தொண்டர்களுடன் இணைந்து மேற்கொள்ளப்பட்ட வார்டு அளவிலான பிரச்சாரம்.",
-    imageUrl: "/images/profile/campaign-team-flags.jpg",
+    imageUrl: assetUrl("images/profile/campaign-team-flags.jpg"),
     category: "Rallies",
     kind: "gallery",
     date: "",
@@ -701,7 +709,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Addressing a packed hall of BJP office-bearers with media coverage, focusing on organizational discipline and citizen service.",
     descriptionTa:
       "ஊடகங்கள் மற்றும் கட்சி நிர்வாகிகள் முன்னிலையில் அமைப்பு வலுப்படுத்தல் மற்றும் மக்கள் சேவை குறித்து ஆற்றிய சிறப்புரை.",
-    imageUrl: "/images/profile/meeting-hall-speech.jpg",
+    imageUrl: assetUrl("images/profile/meeting-hall-speech.jpg"),
     category: "Events",
     kind: "both",
     date: "",
@@ -718,7 +726,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Full auditorium view of cadres and functionaries participating in the organizational briefing session.",
     descriptionTa:
       "கட்சி ஆலோசனைக் கூட்டத்தில் திரளாகப் பங்கேற்ற நிர்வாகிகள் மற்றும் தொண்டர்கள்.",
-    imageUrl: "/images/profile/meeting-hall-audience.jpg",
+    imageUrl: assetUrl("images/profile/meeting-hall-audience.jpg"),
     category: "Events",
     kind: "gallery",
     date: "",
@@ -735,7 +743,7 @@ export const SEED_MEDIA_ITEMS: MediaItem[] = [
       "Attended as Chief Guest in Gummidipoondi addressing Youth Wing district office-bearers as State Secretary – Yuva Morcha.",
     descriptionTa:
       "கும்மிடிப்பூண்டியில் நடைபெற்ற திருவள்ளூர் கிழக்கு மாவட்ட இளைஞர் அணி செயற்குழுக் கூட்டத்தில் சிறப்பு அழைப்பாளராகப் பங்கேற்பு.",
-    imageUrl: "/images/profile/meeting-tiruvallur-yuva.jpg",
+    imageUrl: assetUrl("images/profile/meeting-tiruvallur-yuva.jpg"),
     category: "Events",
     kind: "gallery",
     date: "",
@@ -763,7 +771,7 @@ export const SEED_EVENTS: EventItem[] = [
     category: "Community Seva",
     categoryTa: "சமூக சேவை",
     status: "completed",
-    imageUrl: "/images/profile/service-eye-donation.jpg",
+    imageUrl: assetUrl("images/profile/service-eye-donation.jpg"),
     createdAt: 1694736000000,
   },
   {
@@ -782,7 +790,7 @@ export const SEED_EVENTS: EventItem[] = [
     category: "Public Safety",
     categoryTa: "பொதுமக்கள் பாதுகாப்பு",
     status: "completed",
-    imageUrl: "/images/profile/civic-flyover-argument.jpg",
+    imageUrl: assetUrl("images/profile/civic-flyover-argument.jpg"),
     createdAt: 1689033600000,
   },
   {
@@ -801,7 +809,7 @@ export const SEED_EVENTS: EventItem[] = [
     category: "Healthcare",
     categoryTa: "மருத்துவ சேவை",
     status: "completed",
-    imageUrl: "/images/profile/service-blood-camp.jpg",
+    imageUrl: assetUrl("images/profile/service-blood-camp.jpg"),
     createdAt: 1663372800000,
   },
   {
@@ -820,7 +828,7 @@ export const SEED_EVENTS: EventItem[] = [
     category: "Organization",
     categoryTa: "அமைப்புக் கூட்டம்",
     status: "completed",
-    imageUrl: "/images/profile/meeting-tiruvallur-yuva.jpg",
+    imageUrl: assetUrl("images/profile/meeting-tiruvallur-yuva.jpg"),
     createdAt: 1700000000000,
   },
   {
@@ -839,7 +847,7 @@ export const SEED_EVENTS: EventItem[] = [
     category: "Culture",
     categoryTa: "கலாச்சாரம்",
     status: "completed",
-    imageUrl: "/images/profile/service-pongal-cart.jpg",
+    imageUrl: assetUrl("images/profile/service-pongal-cart.jpg"),
     createdAt: 1673740800000,
   },
 ];
@@ -857,7 +865,7 @@ export const SEED_PRESS: PressItem[] = [
       "ஆட்சியர் மற்றும் சார் ஆட்சியர் மனுக்களைத் தொடர்ந்து சென்னை உயர் நீதிமன்றத்தில் தொடரப்பட்ட W.P. No. 14391/2024 வழக்கு மற்றும் 29.05.2024 உத்தரவு குறித்த செய்தி.",
     date: "2024-05-29",
     type: "News",
-    imageUrl: "/images/profile/press-drainage-pil.jpg",
+    imageUrl: assetUrl("images/profile/press-drainage-pil.jpg"),
     createdAt: 1716940800000,
   },
   {
@@ -872,7 +880,7 @@ export const SEED_PRESS: PressItem[] = [
       "சிறுவாலை விஷ்ணுபதி குடும்பத்திற்கு உயர் நீதிமன்ற உத்தரவின்படி ரூ.5 லட்சம் இழப்பீட்டுக் காசோலை வழங்கப்பட்ட செய்தி.",
     date: "HC Order",
     type: "News",
-    imageUrl: "/images/profile/press-compensation-5lakh.jpg",
+    imageUrl: assetUrl("images/profile/press-compensation-5lakh.jpg"),
     createdAt: 1709000000000,
   },
   {
@@ -887,7 +895,7 @@ export const SEED_PRESS: PressItem[] = [
       "பாதுகாப்பு ஏற்பாடின்றி நடைபெற்ற திண்டிவனம் மேம்பாலப் பணிகள் நிறுத்தப்பட்ட ஜூலை 2023 செய்தித் தொகுப்பு.",
     date: "2023-07-12",
     type: "News",
-    imageUrl: "/images/profile/press-flyover-safety.jpg",
+    imageUrl: assetUrl("images/profile/press-flyover-safety.jpg"),
     createdAt: 1689120000000,
   },
   {
@@ -902,7 +910,7 @@ export const SEED_PRESS: PressItem[] = [
       "09.07.2021 அன்று புதிய பேருந்து நிலையம் அமைக்கக் கோரி அளிக்கப்பட்ட மனு குறித்த செய்தி.",
     date: "2021-07-09",
     type: "Press Release",
-    imageUrl: "/images/profile/press-bus-stand-petition.jpg",
+    imageUrl: assetUrl("images/profile/press-bus-stand-petition.jpg"),
     createdAt: 1625788800000,
   },
   {
@@ -917,7 +925,7 @@ export const SEED_PRESS: PressItem[] = [
       "பயணிகள் மற்றும் மாணவர்களின் நலனுக்காக நிழற்குடை அமைக்கக் கோரி மாவட்ட ஆட்சியரிடம் அளித்த மனு குறித்த செய்தி.",
     date: "Civic Demand",
     type: "News",
-    imageUrl: "/images/profile/press-bus-shelter.jpg",
+    imageUrl: assetUrl("images/profile/press-bus-shelter.jpg"),
     createdAt: 1680000000000,
   },
   {
@@ -932,7 +940,7 @@ export const SEED_PRESS: PressItem[] = [
       "முத்ரா கடன் மற்றும் அனைவருக்கும் வீடு திட்டம் குறித்து வண்டிமேடு பகுதியில் நடைபெற்ற தெருமுனைப் பிரச்சாரச் செய்தி.",
     date: "Public Outreach",
     type: "Speech",
-    imageUrl: "/images/profile/press-street-corner.jpg",
+    imageUrl: assetUrl("images/profile/press-street-corner.jpg"),
     createdAt: 1676678400000,
   },
 ];
@@ -951,7 +959,7 @@ export const SEED_INITIATIVES: InitiativeItem[] = [
     impactMetric: "W.P. No. 14391/2024 · Order 29.05.2024",
     impactMetricTa: "W.P. No. 14391/2024 · 29.05.2024 உத்தரவு",
     status: "Completed",
-    imageUrl: "/images/profile/legal-hc-order.jpg",
+    imageUrl: assetUrl("images/profile/legal-hc-order.jpg"),
     createdAt: 1716940800000,
   },
   {
@@ -967,7 +975,7 @@ export const SEED_INITIATIVES: InitiativeItem[] = [
     impactMetric: "₹5 Lakh Compensation Secured",
     impactMetricTa: "ரூ.5 லட்சம் இழப்பீடு பெற்றுத் தரப்பட்டது",
     status: "Completed",
-    imageUrl: "/images/profile/press-compensation-5lakh.jpg",
+    imageUrl: assetUrl("images/profile/press-compensation-5lakh.jpg"),
     createdAt: 1709000000000,
   },
   {
@@ -983,7 +991,7 @@ export const SEED_INITIATIVES: InitiativeItem[] = [
     impactMetric: "Government Order (G.O.) Issued",
     impactMetricTa: "அரசாணை வெளியானது",
     status: "Completed",
-    imageUrl: "/images/profile/civic-bus-stand-go.jpg",
+    imageUrl: assetUrl("images/profile/civic-bus-stand-go.jpg"),
     createdAt: 1704000000000,
   },
   {
@@ -999,7 +1007,7 @@ export const SEED_INITIATIVES: InitiativeItem[] = [
     impactMetric: "Unsafe Work Halted · July 2023",
     impactMetricTa: "பணி நிறுத்தப்பட்டது · ஜூலை 2023",
     status: "Completed",
-    imageUrl: "/images/profile/press-flyover-safety.jpg",
+    imageUrl: assetUrl("images/profile/press-flyover-safety.jpg"),
     createdAt: 1689120000000,
   },
   {
@@ -1015,7 +1023,7 @@ export const SEED_INITIATIVES: InitiativeItem[] = [
     impactMetric: "5+ Priority Civic Issues",
     impactMetricTa: "5+ முக்கிய மக்கள் கோரிக்கைகள்",
     status: "Ongoing",
-    imageUrl: "/images/profile/protest-municipal-office.jpg",
+    imageUrl: assetUrl("images/profile/protest-municipal-office.jpg"),
     createdAt: 1688000000000,
   },
   {
@@ -1031,7 +1039,7 @@ export const SEED_INITIATIVES: InitiativeItem[] = [
     impactMetric: "73 Eye Donors · Blood Camp",
     impactMetricTa: "73 கண்தான உறுதி · இரத்ததான முகாம்",
     status: "Ongoing",
-    imageUrl: "/images/profile/service-eye-donation.jpg",
+    imageUrl: assetUrl("images/profile/service-eye-donation.jpg"),
     createdAt: 1694736000000,
   },
 ];
