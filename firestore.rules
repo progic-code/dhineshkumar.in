@@ -15,13 +15,16 @@ rules_version = '2';
 // Document ID: {itemId}
 // Fields:
 //   - title: string (required, 1..160)
+//   - titleTa: string (optional, 0..200) - Tamil title
 //   - description: string (required, 0..2000)
+//   - descriptionTa: string (optional, 0..2000) - Tamil description
 //   - imageUrl: string (required, valid https/http or relative '/', 1..2048)
 //   - storagePath: string (optional, 0..500, empty or under 'media/' without '..')
-//   - category: string (required, enum: Senior Leaders | Rallies | Community Work | Media | Events)
+//   - category: string (required, enum: Senior Leaders | Rallies | Protests | Campaigns | Community Work | Media | Events)
 //   - kind: string (required, enum: gallery | highlight | both)
 //   - date: string (required, 0..40)
 //   - location: string (required, 0..160)
+//   - locationTa: string (optional, 0..200) - Tamil location
 //   - featured: bool (required)
 //   - createdAt: timestamp | number (>= 0) | string (1..64) (required, immutable)
 //   - updatedAt: timestamp | number (>= 0) | string (1..64) (optional)
@@ -30,11 +33,16 @@ rules_version = '2';
 // Document ID: {eventId}
 // Fields:
 //   - title: string (required, 1..160)
+//   - titleTa: string (optional, 0..200) - Tamil title
 //   - description: string (required, 0..2000)
+//   - descriptionTa: string (optional, 0..2000) - Tamil description
 //   - date: string (required, 0..40)
 //   - time: string (required, 0..40)
+//   - timeTa: string (optional, 0..80) - Tamil time label
 //   - location: string (required, 0..160)
+//   - locationTa: string (optional, 0..200) - Tamil location
 //   - category: string (required, 1..80)
+//   - categoryTa: string (optional, 0..100) - Tamil category label
 //   - status: string (required, enum: upcoming | completed)
 //   - imageUrl: string (optional, empty or valid https/http or relative '/', max 2048)
 //   - createdAt: timestamp | number (>= 0) | string (1..64) (required, immutable)
@@ -43,8 +51,11 @@ rules_version = '2';
 // Document ID: {itemId}
 // Fields:
 //   - title: string (required, 1..200)
+//   - titleTa: string (optional, 0..240) - Tamil title
 //   - outlet: string (required, 1..120)
+//   - outletTa: string (optional, 0..160) - Tamil outlet name
 //   - summary: string (required, 0..2000)
+//   - summaryTa: string (optional, 0..2000) - Tamil summary
 //   - date: string (required, 0..40)
 //   - type: string (required, enum: News | Interview | Speech | Press Release)
 //   - url: string (optional, empty or valid https/http or relative '/', max 2048)
@@ -55,16 +66,23 @@ rules_version = '2';
 // Document ID: {itemId}
 // Fields:
 //   - title: string (required, 1..160)
+//   - titleTa: string (optional, 0..200) - Tamil title
 //   - category: string (required, 1..80)
+//   - categoryTa: string (optional, 0..100) - Tamil category label
 //   - summary: string (required, 0..2000)
+//   - summaryTa: string (optional, 0..2000) - Tamil summary
 //   - impactMetric: string (required, 0..120)
+//   - impactMetricTa: string (optional, 0..160) - Tamil impact metric
 //   - status: string (required, enum: Ongoing | Completed | Planned)
 //   - imageUrl: string (optional, empty or valid https/http or relative '/', max 2048)
 //   - createdAt: timestamp | number (>= 0) | string (1..64) (required, immutable)
 //
 // Collection: settings
 // Document ID: profile (only 'profile' is accessible)
-// Fields: public site profile/stats configuration (max 40 keys, admin-managed).
+// Fields: public site profile/stats configuration (max 50 keys, admin-managed),
+//   including optional profile extensions (qualification, organizations, futurePlans)
+//   and optional Tamil localization fields (nameTa, titleTa, partyTa, constituencyTa,
+//   taglineTa, shortBioTa, fullBioTa, quoteTa, officeAddressTa, officeHoursTa).
 //
 // Collection: messages (contains PII — admin-only read/update/delete)
 // Document ID: {messageId}
@@ -189,8 +207,8 @@ service cloud.firestore {
 
     function isValidMediaItem(data) {
       let allowedFields = [
-        'title', 'description', 'imageUrl', 'storagePath',
-        'category', 'kind', 'date', 'location', 'featured',
+        'title', 'titleTa', 'description', 'descriptionTa', 'imageUrl', 'storagePath',
+        'category', 'kind', 'date', 'location', 'locationTa', 'featured',
         'createdAt', 'updatedAt'
       ];
       let requiredFields = [
@@ -198,20 +216,23 @@ service cloud.firestore {
         'kind', 'date', 'location', 'featured', 'createdAt'
       ];
       let validCategories = [
-        'Senior Leaders', 'Rallies', 'Community Work', 'Media', 'Events'
+        'Senior Leaders', 'Rallies', 'Protests', 'Campaigns', 'Community Work', 'Media', 'Events'
       ];
       let validKinds = ['gallery', 'highlight', 'both'];
 
       return hasOnlyAllowedFields(allowedFields) &&
         hasRequiredFields(requiredFields) &&
         validStringLength('title', 1, 160) &&
+        isValidOptionalString('titleTa', 0, 200) &&
         validStringLength('description', 0, 2000) &&
+        isValidOptionalString('descriptionTa', 0, 2000) &&
         isValidUrl(data.imageUrl) &&
         isValidOptionalStoragePath('storagePath') &&
         data.category is string && data.category in validCategories &&
         data.kind is string && data.kind in validKinds &&
         validStringLength('date', 0, 40) &&
         validStringLength('location', 0, 160) &&
+        isValidOptionalString('locationTa', 0, 200) &&
         data.featured is bool &&
         isValidDateField(data.createdAt) &&
         isValidOptionalDateField('updatedAt');
@@ -219,8 +240,9 @@ service cloud.firestore {
 
     function isValidEvent(data) {
       let allowedFields = [
-        'title', 'description', 'date', 'time', 'location',
-        'category', 'status', 'imageUrl', 'createdAt'
+        'title', 'titleTa', 'description', 'descriptionTa', 'date',
+        'time', 'timeTa', 'location', 'locationTa', 'category', 'categoryTa',
+        'status', 'imageUrl', 'createdAt'
       ];
       let requiredFields = [
         'title', 'description', 'date', 'time', 'location',
@@ -231,11 +253,16 @@ service cloud.firestore {
       return hasOnlyAllowedFields(allowedFields) &&
         hasRequiredFields(requiredFields) &&
         validStringLength('title', 1, 160) &&
+        isValidOptionalString('titleTa', 0, 200) &&
         validStringLength('description', 0, 2000) &&
+        isValidOptionalString('descriptionTa', 0, 2000) &&
         validStringLength('date', 0, 40) &&
         validStringLength('time', 0, 40) &&
+        isValidOptionalString('timeTa', 0, 80) &&
         validStringLength('location', 0, 160) &&
+        isValidOptionalString('locationTa', 0, 200) &&
         validStringLength('category', 1, 80) &&
+        isValidOptionalString('categoryTa', 0, 100) &&
         data.status is string && data.status in validStatuses &&
         isValidOptionalUrl('imageUrl') &&
         isValidDateField(data.createdAt);
@@ -243,8 +270,8 @@ service cloud.firestore {
 
     function isValidPressItem(data) {
       let allowedFields = [
-        'title', 'outlet', 'summary', 'date',
-        'type', 'url', 'imageUrl', 'createdAt'
+        'title', 'titleTa', 'outlet', 'outletTa', 'summary', 'summaryTa',
+        'date', 'type', 'url', 'imageUrl', 'createdAt'
       ];
       let requiredFields = [
         'title', 'outlet', 'summary', 'date', 'type', 'createdAt'
@@ -254,8 +281,11 @@ service cloud.firestore {
       return hasOnlyAllowedFields(allowedFields) &&
         hasRequiredFields(requiredFields) &&
         validStringLength('title', 1, 200) &&
+        isValidOptionalString('titleTa', 0, 240) &&
         validStringLength('outlet', 1, 120) &&
+        isValidOptionalString('outletTa', 0, 160) &&
         validStringLength('summary', 0, 2000) &&
+        isValidOptionalString('summaryTa', 0, 2000) &&
         validStringLength('date', 0, 40) &&
         data.type is string && data.type in validTypes &&
         isValidOptionalUrl('url') &&
@@ -265,8 +295,8 @@ service cloud.firestore {
 
     function isValidInitiative(data) {
       let allowedFields = [
-        'title', 'category', 'summary', 'impactMetric',
-        'status', 'imageUrl', 'createdAt'
+        'title', 'titleTa', 'category', 'categoryTa', 'summary', 'summaryTa',
+        'impactMetric', 'impactMetricTa', 'status', 'imageUrl', 'createdAt'
       ];
       let requiredFields = [
         'title', 'category', 'summary', 'impactMetric',
@@ -277,9 +307,13 @@ service cloud.firestore {
       return hasOnlyAllowedFields(allowedFields) &&
         hasRequiredFields(requiredFields) &&
         validStringLength('title', 1, 160) &&
+        isValidOptionalString('titleTa', 0, 200) &&
         validStringLength('category', 1, 80) &&
+        isValidOptionalString('categoryTa', 0, 100) &&
         validStringLength('summary', 0, 2000) &&
+        isValidOptionalString('summaryTa', 0, 2000) &&
         validStringLength('impactMetric', 0, 120) &&
+        isValidOptionalString('impactMetricTa', 0, 160) &&
         data.status is string && data.status in validStatuses &&
         isValidOptionalUrl('imageUrl') &&
         isValidDateField(data.createdAt);
@@ -287,8 +321,20 @@ service cloud.firestore {
 
     function isValidProfileSettings(data) {
       return data is map &&
-        data.keys().size() <= 40 &&
-        isValidOptionalDateField('updatedAt');
+        data.keys().size() <= 50 &&
+        isValidOptionalDateField('updatedAt') &&
+        isValidOptionalUrl('heroImageUrl') &&
+        isValidOptionalUrl('mapEmbedUrl') &&
+        isValidOptionalString('nameTa', 0, 200) &&
+        isValidOptionalString('titleTa', 0, 240) &&
+        isValidOptionalString('partyTa', 0, 200) &&
+        isValidOptionalString('constituencyTa', 0, 200) &&
+        isValidOptionalString('taglineTa', 0, 400) &&
+        isValidOptionalString('shortBioTa', 0, 2000) &&
+        isValidOptionalString('fullBioTa', 0, 10000) &&
+        isValidOptionalString('quoteTa', 0, 1000) &&
+        isValidOptionalString('officeAddressTa', 0, 1000) &&
+        isValidOptionalString('officeHoursTa', 0, 300);
     }
 
     function isValidMessage(data) {

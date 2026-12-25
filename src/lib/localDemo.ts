@@ -4,6 +4,7 @@ import {
   SEED_INITIATIVES,
   SEED_MEDIA_ITEMS,
   SEED_PRESS,
+  SEED_VERSION,
 } from "./seed";
 import type {
   ContactMessage,
@@ -17,6 +18,7 @@ import type {
 export const LOCAL_ADMIN_EMAIL = "admin@dineshkumar.local";
 export const LOCAL_ADMIN_PASSWORD = "Admin@2026";
 
+const VERSION_KEY = "dk_seed_version";
 const SESSION_KEY = "dk_local_admin_session";
 const KEYS = {
   profile: "dk_demo_profile",
@@ -27,12 +29,39 @@ const KEYS = {
   messages: "dk_demo_messages",
 } as const;
 
+function ensureSeedVersion() {
+  if (!hasStorage()) return;
+  try {
+    if (window.localStorage.getItem(VERSION_KEY) !== SEED_VERSION) {
+      Object.values(KEYS).forEach((k) => {
+        if (k !== KEYS.messages) {
+          window.localStorage.removeItem(k);
+        }
+      });
+      window.localStorage.setItem(VERSION_KEY, SEED_VERSION);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function resetLocalDemoData() {
+  if (!hasStorage()) return;
+  Object.values(KEYS).forEach((k) => {
+    if (k !== KEYS.messages) {
+      window.localStorage.removeItem(k);
+    }
+  });
+  window.localStorage.setItem(VERSION_KEY, SEED_VERSION);
+}
+
 function hasStorage() {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
 }
 
 function readList<T>(key: string, fallback: T[]): T[] {
   if (!hasStorage()) return fallback;
+  ensureSeedVersion();
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return fallback;
@@ -84,6 +113,7 @@ export function fileToDataUrl(file: File): Promise<string> {
 /* Profile */
 export function getLocalProfile(): SiteProfile {
   if (!hasStorage()) return DEFAULT_PROFILE;
+  ensureSeedVersion();
   try {
     const raw = window.localStorage.getItem(KEYS.profile);
     if (!raw) return DEFAULT_PROFILE;

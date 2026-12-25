@@ -12,6 +12,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { MotionReveal } from "@/components/MotionReveal";
 import { useSiteData } from "@/components/SiteProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import { submitContactMessage } from "@/lib/repository";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
@@ -25,6 +26,7 @@ const contactSchema = z.object({
 
 export default function ContactPage() {
   const { profile, isLiveFirebase } = useSiteData();
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -53,8 +55,14 @@ export default function ContactPage() {
       trackEvent("contact_form_submit", { savedToFirebase: result.savedToFirebase });
       setSuccessMsg(
         result.savedToFirebase
-          ? "Thank you! Your message has been sent to the office inbox."
-          : "Form validated! Connect Firebase keys in .env.local to store live submissions in the Admin Inbox."
+          ? t(
+              "Thank you! Your message has been sent to the office inbox.",
+              "நன்றி! உங்கள் செய்தி அலுவலக இன்பாக்ஸில் சேமிக்கப்பட்டது."
+            )
+          : t(
+              "Thank you! Your message has been saved locally (demo mode). Connect Firebase to receive live notifications.",
+              "நன்றி! உங்கள் செய்தி உள்ளூர் முன்னோட்டத்தில் சேமிக்கப்பட்டது."
+            )
       );
       setForm({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (err) {
@@ -67,58 +75,86 @@ export default function ContactPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Get in Touch"
-        title="Contact Public Office"
-        subtitle="Reach out for official invitations, public grievance requests, media coordination, or volunteer inquiries."
+        eyebrow={t("Get in Touch", "தொடர்புக்கு")}
+        title={t("Contact Public Office", "மக்கள் தொடர்பு அலுவலகம்")}
+        subtitle={t(
+          "Reach out for official invitations, constituency concerns, media coordination, or organizational outreach.",
+          "அதிகாரப்பூர்வ அழைப்புகள், தொகுதிப் பிரச்சனைகள், ஊடகத் தொடர்பு மற்றும் கட்சிப் பணிகளுக்குத் தொடர்பு கொள்ளவும்."
+        )}
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Office Card */}
           <MotionReveal className="space-y-6 lg:col-span-5">
-            <div className="surface-card rounded-md p-7">
+            <div className="surface-card rounded-3xl p-7">
               <h2 className="font-display text-2xl font-bold text-ink">
-                Office Details
+                {t("Office Details", "தொடர்பு விவரம்")}
               </h2>
               <p className="mt-1 text-sm text-slate-muted">
-                All contact info below is masked in preview mode and editable in the Admin Panel.
+                {t(
+                  "Direct contact details for C. Dhinesh Kumar, MBA (BJP Tamil Nadu).",
+                  "C. தினேஷ்குமார், MBA — மாநிலச் செயலாளர், பிரச்சாரப் பிரிவு."
+                )}
               </p>
 
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex items-start gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-saffron-soft text-saffron-deep">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron-soft text-saffron-deep">
                     <MapPin className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="font-semibold text-ink">Address</div>
-                    <div className="mt-0.5 text-slate-muted">{profile.officeAddress}</div>
+                    <div className="font-semibold text-ink">
+                      {t("Location", "இடம்")}
+                    </div>
+                    <div className="mt-0.5 text-slate-muted">
+                      {t(profile.officeAddress, profile.officeAddressTa)}
+                    </div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-bjp-green-soft text-bjp-green-deep">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bjp-green-soft text-bjp-green-deep">
                     <Phone className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="font-semibold text-ink">Phone / WhatsApp</div>
-                    <div className="mt-0.5 text-slate-muted">{profile.phone}</div>
+                    <div className="font-semibold text-ink">
+                      {t("Phone / WhatsApp", "தொலைபேசி / WhatsApp")}
+                    </div>
+                    <a
+                      href={`tel:${profile.phone.replace(/\s/g, "")}`}
+                      className="mt-0.5 block text-slate-muted hover:text-ink"
+                    >
+                      {profile.phone}
+                    </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-saffron-soft text-saffron-deep">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron-soft text-saffron-deep">
                     <Mail className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="font-semibold text-ink">Email</div>
-                    <div className="mt-0.5 text-slate-muted">{profile.email}</div>
+                    <div className="font-semibold text-ink">
+                      {t("Email", "மின்னஞ்சல்")}
+                    </div>
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="mt-0.5 block text-slate-muted hover:text-ink"
+                    >
+                      {profile.email}
+                    </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-bjp-green-soft text-bjp-green-deep">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bjp-green-soft text-bjp-green-deep">
                     <Clock className="h-5 w-5" />
                   </span>
                   <div>
-                    <div className="font-semibold text-ink">Office Hours</div>
-                    <div className="mt-0.5 text-slate-muted">{profile.officeHours}</div>
+                    <div className="font-semibold text-ink">
+                      {t("Appointments", "சந்திப்பு நேரம்")}
+                    </div>
+                    <div className="mt-0.5 text-slate-muted">
+                      {t(profile.officeHours, profile.officeHoursTa)}
+                    </div>
                   </div>
                 </li>
               </ul>
@@ -128,16 +164,23 @@ export default function ContactPage() {
                   href={`https://wa.me/${profile.whatsapp.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm bg-bjp-green-deep px-5 py-2.5 text-xs font-semibold text-white hover:bg-bjp-green"
+                  className="inline-flex items-center gap-2 rounded-full bg-bjp-green-deep px-5 py-2.5 text-xs font-semibold text-white hover:bg-bjp-green"
                 >
                   <MessageSquare className="h-4 w-4" />
-                  WhatsApp Office
+                  {t("WhatsApp Office", "WhatsApp தொடர்பு")}
+                </a>
+                <a
+                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
+                  className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-ink hover:border-saffron"
+                >
+                  <Phone className="h-4 w-4 text-saffron-deep" />
+                  {t("Call Now", "அழைக்க")}
                 </a>
               </div>
             </div>
 
             {profile.mapEmbedUrl ? (
-              <div className="surface-card overflow-hidden rounded-md">
+              <div className="surface-card overflow-hidden rounded-3xl">
                 <iframe
                   src={profile.mapEmbedUrl}
                   title="Office Location"
@@ -146,12 +189,17 @@ export default function ContactPage() {
                 />
               </div>
             ) : (
-              <div className="surface-card flex h-48 items-center justify-center rounded-md bg-ivory-warm/70 p-6 text-center text-sm text-slate-muted">
+              <div className="surface-card flex h-44 items-center justify-center rounded-3xl p-6 text-center text-sm text-slate-muted">
                 <div>
                   <MapPin className="mx-auto mb-2 h-6 w-6 text-saffron" />
-                  <p className="font-medium text-ink">Map Location Masked</p>
+                  <p className="font-medium text-ink">
+                    {t("Tindivanam, Villupuram District", "திண்டிவனம், விழுப்புரம் மாவட்டம்")}
+                  </p>
                   <p className="mt-1 text-xs">
-                    Paste a Google Maps embed URL inside Admin → Profile Settings to display the live map.
+                    {t(
+                      "Exact office map pin can be added in Admin → Profile Settings.",
+                      "துல்லியமான அலுவலக வரைபடத்தை நிர்வாகப் பக்கத்தில் சேர்க்கலாம்."
+                    )}
                   </p>
                 </div>
               </div>
@@ -162,43 +210,48 @@ export default function ContactPage() {
           <MotionReveal delay={0.08} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="surface-card rounded-md p-7 sm:p-9"
+              className="surface-card rounded-3xl p-7 sm:p-9"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-2xl font-bold text-ink">
-                  Send a Message
+                  {t("Send a Message", "செய்தி அனுப்பவும்")}
                 </h2>
                 <span
-                  className={`rounded-sm px-3 py-1 text-[11px] font-semibold ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                     isLiveFirebase
                       ? "bg-bjp-green-soft text-bjp-green-deep"
                       : "bg-saffron-soft text-saffron-deep"
                   }`}
                 >
-                  {isLiveFirebase ? "Connected to Firebase" : "Demo Preview Mode"}
+                  {isLiveFirebase
+                    ? t("Connected to Firebase", "Firebase இணைக்கப்பட்டுள்ளது")
+                    : t("Local Demo Mode", "உள்ளூர் முன்னோட்டம்")}
                 </span>
               </div>
               <p className="mt-1.5 text-sm text-slate-muted">
-                Share your concern, invitation, or inquiry directly with the office team.
+                {t(
+                  "Share your concern, invitation, or inquiry directly with the office team.",
+                  "உங்கள் கோரிக்கை, அழைப்பு அல்லது கருத்தை நேரடியாகப் பகிரவும்."
+                )}
               </p>
 
               <div className="mt-7 grid gap-5 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                    Full Name *
+                    {t("Full Name *", "பெயர் *")}
                   </label>
                   <input
                     type="text"
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your name"
-                    className="glass-input mt-2 w-full rounded-sm px-4 py-3 text-sm text-ink outline-none transition"
+                    placeholder={t("Your name", "உங்கள் பெயர்")}
+                    className="glass-input mt-2 w-full rounded-xl px-4 py-3 text-sm text-ink outline-none transition"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                    Email *
+                    {t("Email *", "மின்னஞ்சல் *")}
                   </label>
                   <input
                     type="email"
@@ -206,58 +259,61 @@ export default function ContactPage() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="you@example.com"
-                    className="glass-input mt-2 w-full rounded-sm px-4 py-3 text-sm text-ink outline-none transition"
+                    className="glass-input mt-2 w-full rounded-xl px-4 py-3 text-sm text-ink outline-none transition"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                    Phone Number
+                    {t("Phone Number", "தொலைபேசி எண்")}
                   </label>
                   <input
                     type="tel"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+91 XXXXX XXXXX"
-                    className="glass-input mt-2 w-full rounded-sm px-4 py-3 text-sm text-ink outline-none transition"
+                    placeholder="+91 98XXX XXXXX"
+                    className="glass-input mt-2 w-full rounded-xl px-4 py-3 text-sm text-ink outline-none transition"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                    Subject *
+                    {t("Subject *", "பொருள் *")}
                   </label>
                   <input
                     type="text"
                     required
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                    placeholder="Invitation / Inquiry / Suggestion"
-                    className="glass-input mt-2 w-full rounded-sm px-4 py-3 text-sm text-ink outline-none transition"
+                    placeholder={t(
+                      "Invitation / Inquiry / Grievance",
+                      "அழைப்பு / விசாரணை / கோரிக்கை"
+                    )}
+                    className="glass-input mt-2 w-full rounded-xl px-4 py-3 text-sm text-ink outline-none transition"
                   />
                 </div>
               </div>
 
               <div className="mt-5">
                 <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                  Message *
+                  {t("Message *", "செய்தி *")}
                 </label>
                 <textarea
                   rows={5}
                   required
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Write your message here..."
-                  className="glass-input mt-2 w-full resize-none rounded-sm px-4 py-3 text-sm text-ink outline-none transition"
+                  placeholder={t("Write your message here...", "உங்கள் செய்தியை எழுதவும்...")}
+                  className="glass-input mt-2 w-full resize-none rounded-xl px-4 py-3 text-sm text-ink outline-none transition"
                 />
               </div>
 
               {error && (
-                <div className="mt-5 rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {error}
                 </div>
               )}
 
               {successMsg && (
-                <div className="mt-5 flex items-start gap-2.5 rounded-sm border border-bjp-green/25 bg-bjp-green-soft px-4 py-3 text-sm text-bjp-green-deep">
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-bjp-green/25 bg-bjp-green-soft px-4 py-3 text-sm text-bjp-green-deep">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{successMsg}</span>
                 </div>
@@ -266,10 +322,12 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-7 inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-saffron to-saffron-deep px-8 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron to-saffron-deep px-8 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
-                {submitting ? "Sending..." : "Submit Message"}
+                {submitting
+                  ? t("Sending...", "அனுப்புகிறது...")
+                  : t("Submit Message", "செய்தியைச் சமர்ப்பிக்கவும்")}
               </button>
             </form>
           </MotionReveal>

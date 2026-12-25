@@ -12,6 +12,7 @@ import {
   LogOut,
   MailOpen,
   Newspaper,
+  RotateCcw,
   Save,
   Settings,
   Star,
@@ -24,6 +25,7 @@ import {
   isLocalAdminAuthenticated,
   LOCAL_ADMIN_EMAIL,
   logoutLocalAdmin,
+  resetLocalDemoData,
 } from "@/lib/localDemo";
 import {
   createEvent,
@@ -1077,22 +1079,42 @@ export default function AdminDashboardPage() {
             className="surface-card mt-6 space-y-5 rounded-md p-6 sm:p-8"
           >
             <h2 className="font-display text-2xl font-bold text-ink">
-              Profile & Public Office Details
+              Profile & Public Office Details (English / தமிழ்)
             </h2>
             <p className="text-sm text-slate-muted">
-              Replace any masked placeholder text below whenever you are ready to go live.
+              Update English and Tamil profile fields, contact details, office hours, or map embed URL.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <input
                 value={profileForm.name}
                 onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                placeholder="Leader Name"
+                placeholder="Leader Name (English)"
+                className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
+              />
+              <input
+                value={profileForm.nameTa ?? ""}
+                onChange={(e) => setProfileForm({ ...profileForm, nameTa: e.target.value })}
+                placeholder="Leader Name (தமிழ்)"
+                className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
+              />
+              <input
+                value={profileForm.qualification ?? ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, qualification: e.target.value })
+                }
+                placeholder="Qualification (e.g. MBA)"
                 className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
               />
               <input
                 value={profileForm.title}
                 onChange={(e) => setProfileForm({ ...profileForm, title: e.target.value })}
-                placeholder="Party Role / Designation"
+                placeholder="Party Role / Designation (English)"
+                className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
+              />
+              <input
+                value={profileForm.titleTa ?? ""}
+                onChange={(e) => setProfileForm({ ...profileForm, titleTa: e.target.value })}
+                placeholder="Party Role (தமிழ்)"
                 className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
               />
               <input
@@ -1100,7 +1122,15 @@ export default function AdminDashboardPage() {
                 onChange={(e) =>
                   setProfileForm({ ...profileForm, constituency: e.target.value })
                 }
-                placeholder="Constituency / District, State"
+                placeholder="Constituency / District, State (English)"
+                className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
+              />
+              <input
+                value={profileForm.constituencyTa ?? ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, constituencyTa: e.target.value })
+                }
+                placeholder="Constituency (தமிழ்)"
                 className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
               />
               <input
@@ -1116,11 +1146,27 @@ export default function AdminDashboardPage() {
                 className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
               />
               <input
+                value={profileForm.officeHours}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, officeHours: e.target.value })
+                }
+                placeholder="Office Hours / Appointment Note"
+                className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
+              />
+              <input
                 value={profileForm.officeAddress}
                 onChange={(e) =>
                   setProfileForm({ ...profileForm, officeAddress: e.target.value })
                 }
-                placeholder="Office Address"
+                placeholder="Office Address (English)"
+                className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
+              />
+              <input
+                value={profileForm.officeAddressTa ?? ""}
+                onChange={(e) =>
+                  setProfileForm({ ...profileForm, officeAddressTa: e.target.value })
+                }
+                placeholder="Office Address (தமிழ்)"
                 className="glass-input rounded-sm px-4 py-3 text-sm outline-none"
               />
             </div>
@@ -1129,7 +1175,15 @@ export default function AdminDashboardPage() {
               onChange={(e) =>
                 setProfileForm({ ...profileForm, tagline: e.target.value })
               }
-              placeholder="Hero Tagline"
+              placeholder="Hero Tagline (English)"
+              className="glass-input w-full rounded-sm px-4 py-3 text-sm outline-none"
+            />
+            <input
+              value={profileForm.taglineTa ?? ""}
+              onChange={(e) =>
+                setProfileForm({ ...profileForm, taglineTa: e.target.value })
+              }
+              placeholder="Hero Tagline (தமிழ்)"
               className="glass-input w-full rounded-sm px-4 py-3 text-sm outline-none"
             />
             <textarea
@@ -1138,7 +1192,16 @@ export default function AdminDashboardPage() {
               onChange={(e) =>
                 setProfileForm({ ...profileForm, fullBio: e.target.value })
               }
-              placeholder="Full Biography"
+              placeholder="Full Biography (English)"
+              className="glass-input w-full rounded-sm px-4 py-3 text-sm outline-none"
+            />
+            <textarea
+              rows={4}
+              value={profileForm.fullBioTa ?? ""}
+              onChange={(e) =>
+                setProfileForm({ ...profileForm, fullBioTa: e.target.value })
+              }
+              placeholder="Full Biography (தமிழ்)"
               className="glass-input w-full rounded-sm px-4 py-3 text-sm outline-none"
             />
             <input
@@ -1149,13 +1212,30 @@ export default function AdminDashboardPage() {
               placeholder="Optional Google Maps Embed URL"
               className="glass-input w-full rounded-sm px-4 py-3 text-sm outline-none"
             />
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-saffron to-saffron-deep px-7 py-3 text-sm font-semibold text-white shadow-md"
-            >
-              <Save className="h-4 w-4" />
-              Save Profile Settings
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-saffron to-saffron-deep px-7 py-3 text-sm font-semibold text-white shadow-md"
+              >
+                <Save className="h-4 w-4" />
+                Save Profile Settings
+              </button>
+              {!isFirebaseConfigured && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    resetLocalDemoData();
+                    await loadLiveCollections();
+                    await refreshAll();
+                    flash("ok", "Demo data reset to latest C. Dhinesh Kumar profile seed.");
+                  }}
+                  className="inline-flex items-center gap-2 rounded-sm border border-sand bg-white px-5 py-3 text-sm font-semibold text-ink hover:border-saffron hover:text-saffron-deep"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Reset Demo Seed
+                </button>
+              )}
+            </div>
           </form>
         )}
 

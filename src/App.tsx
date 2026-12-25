@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { TricolorProgress } from "@/components/TricolorProgress";
 import { SiteProvider } from "@/components/SiteProvider";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import HomePage from "@/pages/HomePage";
@@ -26,7 +27,8 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <SiteProvider>
+    <LanguageProvider>
+      <SiteProvider>
       <GoogleAnalytics />
       <ScrollToTop />
       <TricolorProgress />
@@ -56,6 +58,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </SiteProvider>
+      </SiteProvider>
+    </LanguageProvider>
   );
 }
